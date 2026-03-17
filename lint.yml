@@ -1,0 +1,16 @@
+jobs:
+- job: LintPowerBI
+  displayName: 'Lint Power BI Model (BPA)'
+  pool:
+    vmImage: 'windows-latest'
+  steps:
+  # Étape 1 : Installation propre via Chocolatey (pré-installé sur les agents Windows ADO)
+  - script: choco install tabulareditor -y
+    displayName: 'Prérequis : Installer Tabular Editor'
+
+  # Étape 2 : Lancement de ton script allégé
+  - task: PowerShell@2
+    displayName: 'Exécuter le script de Lint'
+    inputs:
+      filePath: 'scripts/lint-model.ps1'
+      failOnStderr: true

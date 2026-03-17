@@ -1,0 +1,30 @@
+{
+  "Name": "Règles standards CI/CD Power BI",
+  "Description": "Ensemble de règles basiques pour assurer un code propre sans bloquer agressivement les développeurs.",
+  "Rules": [
+    {
+      "ID": "RUL-001",
+      "Name": "Pas d'espaces au début ou à la fin des noms",
+      "Description": "Les espaces invisibles causent des bugs lors des requêtes DAX ou dans les visuels.",
+      "Severity": 1,
+      "Scope": "ModelObject",
+      "Expression": "Name.StartsWith(\" \") || Name.EndsWith(\" \")"
+    },
+    {
+      "ID": "RUL-002",
+      "Name": "Cacher les colonnes techniques (ID/Key)",
+      "Description": "Les colonnes servant de clés de relation ne doivent pas être visibles par les utilisateurs finaux.",
+      "Severity": 2,
+      "Scope": "Column",
+      "Expression": "(Name.EndsWith(\"ID\", StringComparison.OrdinalIgnoreCase) || Name.EndsWith(\"Key\", StringComparison.OrdinalIgnoreCase)) && !IsHidden"
+    },
+    {
+      "ID": "RUL-003",
+      "Name": "Les mesures DAX doivent avoir un format",
+      "Description": "Toute mesure devrait avoir un format défini (ex: Devise, Pourcentage, Nombre entier) pour un rendu propre.",
+      "Severity": 2,
+      "Scope": "Measure",
+      "Expression": "string.IsNullOrWhiteSpace(FormatString)"
+    }
+  ]
+}

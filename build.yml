@@ -1,0 +1,17 @@
+# .azuredevops/pr-pipeline.yml
+
+# On désactive le lancement automatique lors d'un merge ou commit direct
+trigger: none
+
+# On active le lancement UNIQUEMENT pour les Pull Requests (sur toutes les branches)
+pr:
+  branches:
+    include:
+      - '*' # Remplace par '- main' si tu veux limiter aux PR qui ciblent main
+
+stages:
+- stage: PR_Validation
+  displayName: 'Validation de la Pull Request'
+  jobs:
+  # On pointe vers ton nouveau dossier "build"
+  - template: build/lint.yml
